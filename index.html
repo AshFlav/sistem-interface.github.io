@@ -1,0 +1,731 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ash's System Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="interface-container">
+        <div class="header">ASH - SYSTEM INTERFACE v2.1.7</div>
+        
+        <div class="currency-display">
+            <div id="skill-notification" style="display: none; position: fixed; top: 20px; right: 20px; background: rgba(0, 255, 136, 0.9); padding: 15px; border-radius: 5px; z-index: 1000; animation: slideIn 0.5s ease-out;">
+                <div style="color: white; font-weight: bold;">New Skill Acquired!</div>
+                <div id="notification-skill-name" style="color: #ffd700;"></div>
+            </div>
+            <div>HELL CURRENCY BALANCE</div>
+            <div class="currency-amount">$H 192,772,380,010,340</div>
+            <div style="color: #cccccc; margin-top: 10px;">Earth Currency Equivalent: $187,520,795</div>
+        </div>
+        
+        <div id="gacha" class="content">
+            <div class="special-abilities" style="border-color: #ff6b35;">
+                <div class="special-title" style="color: #ff6b35;">SKILL GACHA SYSTEM</div>
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <div style="color: #ffd700; font-size: 18px; margin-bottom: 10px;">Current Balance: $H 192,772,380,010,340</div>
+                </div>
+                
+                <div class="stat-grid">
+                    <div class="stat-box" style="border-color: #888888;">
+                        <div class="stat-title" style="color: #888888;">E-RANK PULL</div>
+                        <div class="stat-value" style="color: #888888;">$H 1,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">Common skills, basic abilities</div>
+                        <button onclick="gachaPull('E')" class="gacha-btn" style="background: #888888;">PULL</button>
+                    </div>
+                    <div class="stat-box" style="border-color: #4CAF50;">
+                        <div class="stat-title" style="color: #4CAF50;">D-RANK PULL</div>
+                        <div class="stat-value" style="color: #4CAF50;">$H 10,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">Uncommon abilities, minor magic</div>
+                        <button onclick="gachaPull('D')" class="gacha-btn" style="background: #4CAF50;">PULL</button>
+                    </div>
+                    <div class="stat-box" style="border-color: #2196F3;">
+                        <div class="stat-title" style="color: #2196F3;">C-RANK PULL</div>
+                        <div class="stat-value" style="color: #2196F3;">$H 100,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">Rare skills, elemental magic</div>
+                        <button onclick="gachaPull('C')" class="gacha-btn" style="background: #2196F3;">PULL</button>
+                    </div>
+                    <div class="stat-box" style="border-color: #9C27B0;">
+                        <div class="stat-title" style="color: #9C27B0;">B-RANK PULL</div>
+                        <div class="stat-value" style="color: #9C27B0;">$H 1,000,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">Epic abilities, space-time magic</div>
+                        <button onclick="gachaPull('B')" class="gacha-btn" style="background: #9C27B0;">PULL</button>
+                    </div>
+                    <div class="stat-box" style="border-color: #FF9800;">
+                        <div class="stat-title" style="color: #FF9800;">A-RANK PULL</div>
+                        <div class="stat-value" style="color: #FF9800;">$H 10,000,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">Legendary skills, reality manipulation</div>
+                        <button onclick="gachaPull('A')" class="gacha-btn" style="background: #FF9800;">PULL</button>
+                    </div>
+                    <div class="stat-box" style="border-color: #FF5722; box-shadow: 0 0 20px rgba(255, 87, 34, 0.5);">
+                        <div class="stat-title" style="color: #FF5722;">S-RANK PULL</div>
+                        <div class="stat-value" style="color: #FF5722;">$H 100,000,000,000</div>
+                        <div style="color: #cccccc; font-size: 12px; margin-top: 10px;">GODLIKE - Reality bending, omnipotent abilities</div>
+                        <button onclick="gachaPull('S')" class="gacha-btn" style="background: #FF5722;">PULL</button>
+                    </div>
+                </div>
+                
+                <div id="gacha-result" style="margin-top: 20px; text-align: center; min-height: 100px;">
+                    <div style="color: #cccccc;">Select a rank to pull for new abilities!</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="tabs">
+            <div class="tab active" onclick="showContent('status')">STATUS</div>
+            <div class="tab" onclick="showContent('skills')">SKILLS & ABILITIES</div>
+            <div class="tab" onclick="showContent('inventory')">INVENTORY</div>
+            <div class="tab" onclick="showContent('vehicle')">VEHICLE DETAILS</div>
+            <div class="tab" onclick="showContent('special')">SPECIAL FUNCTIONS</div>
+            <div class="tab" onclick="showContent('gacha')">SKILL GACHA</div>
+        </div>
+        
+        <div id="status" class="content active">
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-title">NAME</div>
+                    <div class="stat-value">ASH</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">SPECIES</div>
+                    <div class="stat-value">Green Parrot Demon (Goetia)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">RANK</div>
+                    <div class="stat-value">Prince-level (By Marriage)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">ORIGIN</div>
+                    <div class="stat-value">Earth (Deceased) → Hell (Reincarnated)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">RELATIONSHIP STATUS</div>
+                    <div class="stat-value">Engaged to Prince Vassago</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">ECONOMIC INFLUENCE</div>
+                    <div class="stat-value">CRITICAL - Hell Economy Dependent</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">THREAT LEVEL</div>
+                    <div class="stat-value">PROTECTED - Untouchable Status</div>
+                </div>
+                <div class="stat-box description-box">
+                    <div class="stat-title">PHYSICAL DESCRIPTION</div>
+                    <div class="stat-value description-text">
+                        <div>• Green parrot demon form</div>
+                        <div>• Light green feathers with dark green tail accents</div>
+                        <div>• Short feather hair covering bird ears</div>
+                        <div>• Dark green cornea with glowing green pupils</div>
+                        <div>• 3 tear drop markings under eyes</div>
+                        <div>• Half-body markings from chest to neck extending to right arm</div>
+                    </div>
+                </div>
+                <!-- RELATIONSHIP SYSTEM -->
+                <div class="feature-container">
+                    <div class="feature-title">🌹 RELATIONSHIP TRACKER</div>
+                    <div class="grid">
+                        <div class="stat-box" id="vassago-relationship">
+                            <div style="text-align: center; margin-bottom: 10px;">
+                                <strong>Prince Vassago</strong>
+                                <div id="vassago-hearts" style="margin: 5px 0;">
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                </div>
+                                <div style="font-size: 12px; color: #ff69b4;">Status: Engaged</div>
+                                <button class="btn" style="background: #e91e63;" onclick="relationshipEvent('vassago', 1)">Quality Time</button>
+                                <button class="btn" style="background: #795548;" onclick="relationshipEvent('vassago', -1)">Disagreement</button>
+                            </div>
+                        </div>
+            
+                        <div class="stat-box" id="stolas-relationship">
+                            <div style="text-align: center; margin-bottom: 10px;">
+                                <strong>Prince Stolas</strong>
+                                <div id="stolas-hearts" style="margin: 5px 0;">
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart filled">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                    <span class="relationship-heart">♥</span>
+                                </div>
+                                <div style="font-size: 12px; color: #ff69b4;">Status: Political Ally</div>
+                                <button class="btn" style="background: #2196F3;" onclick="relationshipEvent('stolas', 1)">Help Trial</button>
+                                <button class="btn" style="background: #ff5722;" onclick="relationshipEvent('stolas', -1)">Ignore Plea</button>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- MISSION SYSTEM -->
+    <div class="feature-container">
+        <div class="feature-title">📋 MISSION TRACKER</div>
+        <div class="grid">
+            <div class="stat-box mission-active" id="mission-1">
+                <div><strong>🔥 Main Quest: Save Stolas Trial</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 60%;" id="mission-1-progress">60%</div>
+                </div>
+                <div style="font-size: 12px; color: #cccccc; margin-top: 5px;">
+                    Collect evidence, prepare testimony
+                </div>
+                <button class="btn" style="background: #4CAF50;" onclick="updateMission('mission-1', 10)">Progress +10%</button>
+                <button class="btn" style="background: #ffd700;" onclick="completeMission('mission-1')">Complete</button>
+            </div>
+
+            <div class="stat-box" id="mission-2">
+                <div><strong>💰 Side Quest: Expand Business Empire</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;" id="mission-2-progress">25%</div>
+                </div>
+                <div style="font-size: 12px; color: #cccccc; margin-top: 5px;">
+                    Acquire 3 more Hell corporations
+                </div>
+                <button class="btn" style="background: #4CAF50;" onclick="updateMission('mission-2', 15)">Progress +15%</button>
+                <button class="btn" style="background: #ffd700;" onclick="completeMission('mission-2')">Complete</button>
+            </div>
+
+            <div class="stat-box" id="mission-3">
+                <div><strong>❤️ Romance Quest: Perfect Wedding</strong></div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;" id="mission-3-progress">80%</div>
+                </div>
+                <div style="font-size: 12px; color: #cccccc; margin-top: 5px;">
+                    Plan ultimate Hell wedding ceremony
+                </div>
+                <button class="btn" style="background: #4CAF50;" onclick="updateMission('mission-3', 5)">Progress +5%</button>
+                <button class="btn" style="background: #ffd700;" onclick="completeMission('mission-3')">Complete</button>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" style="background: #9c27b0;" onclick="addNewMission()">Generate New Mission</button>
+        </div>
+    </div>
+
+     <!-- TIMELINE SYSTEM -->
+     <div class="feature-container">
+        <div class="feature-title">⏰ STORY TIMELINE</div>
+        <div id="timeline-container" style="max-height: 300px; overflow-y: auto;">
+            <div class="timeline-event important">
+                <strong>Day 1:</strong> Reincarnated as Green Parrot Demon in Hell
+                <div style="font-size: 10px; color: #888;">Major life change - New identity acquired</div>
+            </div>
+            <div class="timeline-event">
+                <strong>Day 15:</strong> First meeting with Prince Vassago
+                <div style="font-size: 10px; color: #888;">Relationship started - Political alliance formed</div>
+            </div>
+            <div class="timeline-event important">
+                <strong>Day 47:</strong> Engagement announcement with Vassago
+                <div style="font-size: 10px; color: #888;">Status elevated - Hell nobility recognition</div>
+            </div>
+            <div class="timeline-event">
+                <strong>Day 73:</strong> Started Hell business empire
+                <div style="font-size: 10px; color: #888;">Economic influence began - First major investment</div>
+            </div>
+            <div class="timeline-event important">
+                <strong>Day 134 (Today):</strong> Stolas trial crisis emerges
+                <div style="font-size: 10px; color: #888;">Political crisis - Intervention required</div>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 15px;">
+            <button class="btn" style="background: #00ff88;" onclick="addTimelineEvent()">Add Current Event</button>
+            <button class="btn" style="background: #ff6b35;" onclick="viewFullTimeline()">View Full History</button>
+        </div>
+    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="skills" class="content">
+            <div class="skills-grid">
+                <div class="skill-box">
+                    <div class="skill-name">TIME MANIPULATION</div>
+                    <div class="skill-level">Level: MAX</div>
+                    <div class="skill-desc">Can stop, slow, or accelerate time in localized areas. Bypasses most anti-supernatural barriers. Limited uses per day.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">DIMENSIONAL SUMMONING</div>
+                    <div class="skill-level">Level: Max</div>
+                    <div class="skill-desc">Ability to summon entities from other dimensions/timelines. Requires ancient rituals for complex summons.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">FUTURE SIGHT</div>
+                    <div class="skill-level">Level: MAX</div>
+                    <div class="skill-desc">Knowledge of timeline events from previous life. Can predict outcomes and major plot points. Limited by changes made to timeline.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">ECONOMIC MANIPULATION</div>
+                    <div class="skill-level">Level: 95/100</div>
+                    <div class="skill-desc">Ability to influence Hell's economy through strategic financial moves. Current influence: 67% of Hell's GDP.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">SYSTEM INTERFACE</div>
+                    <div class="skill-level">Level: MAX</div>
+                    <div class="skill-desc">Access to game-like interface from NFS Carbon integration. Includes inventory, currency, and special functions.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">VEHICULAR EXPERTISE</div>
+                    <div class="skill-level">Level: Max</div>
+                    <div class="skill-desc">Master-level driving and automotive knowledge. Can modify and operate Earth vehicles in Hell environment.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">POLITICAL NAVIGATION</div>
+                    <div class="skill-level">Level: 72/100</div>
+                    <div class="skill-desc">Understanding of Goetia politics and Hell's social structure. Improving through relationship with Vassago.</div>
+                </div>
+                <div class="skill-box">
+                    <div class="skill-name">DEMON PHYSIOLOGY</div>
+                    <div class="skill-level">Level: 45/100</div>
+                    <div class="skill-desc">Adapting to Green Parrot Demon form. Enhanced senses, flight capability, magical resistance.</div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="inventory" class="content">
+            <div class="stat-grid">
+                <div class="stat-box">
+                    <div class="stat-title">VEHICLES</div>
+                    <div class="stat-value">Porsche Carrera CGT (2800HP Modified)</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">CLOTHING</div>
+                    <div class="stat-value">White Sweater, Black Hotpants</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">DOCUMENTS</div>
+                    <div class="stat-value">Goetia Recognition Papers, Engagement Contract</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-title">SPECIAL ITEMS</div>
+                    <div class="stat-value">NFS Carbon System Core (Integrated)</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="vehicle" class="content">
+            <div class="vehicle-section">
+                <div class="vehicle-title">PORSCHE CARRERA CGT - 2800HP MODIFIED</div>
+                
+                <div class="vehicle-images">
+                    <img src="https://static0.carbuzzimages.com/wordpress/wp-content/uploads/gallery-images/original/582000/300/582318.jpg" alt="Porsche CGT Front">
+                    <img src="https://static0.carbuzzimages.com/wordpress/wp-content/uploads/gallery-images/original/582000/300/582317.jpg" alt="Porsche CGT Rear">
+                </div>
+
+                <div class="subtabs">
+                    <div class="subtab active" onclick="showVehicleContent('engine')">ENGINE</div>
+                    <div class="subtab" onclick="showVehicleContent('transmission')">TRANSMISSION</div>
+                    <div class="subtab" onclick="showVehicleContent('suspension')">SUSPENSION</div>
+                    <div class="subtab" onclick="showVehicleContent('brakes')">BRAKES</div>
+                    <div class="subtab" onclick="showVehicleContent('tires')">TIRES</div>
+                    <div class="subtab" onclick="showVehicleContent('turbo')">TURBO</div>
+                </div>
+
+                <div id="engine" class="vehicle-subcontent active">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">ENGINE BLOCK & ROTATING ASSEMBLY</div>
+                            <div class="part-item">
+                                <div class="part-name">034 Motorsport Billet R8 V10 Block</div>
+                                <div class="part-number">Part #034-108-1010</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">IE Stroker Crankshaft (6.0L)</div>
+                                <div class="part-number">Part #IEVAG.R8V10.STROKE.6.0L</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Pauter X-Beam Connecting Rods</div>
+                                <div class="part-number">Part #PA-AUDI-5.2-X-BEAM-6.125</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">JE Forged Pistons R8 V10</div>
+                                <div class="part-number">Part #361850-STD-8.5 (8.5:1 compression)</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">CYLINDER HEADS & VALVETRAIN</div>
+                            <div class="part-item">
+                                <div class="part-name">034 Motorsport Ported R8 Heads</div>
+                                <div class="part-number">Part #034-103-1020</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Supertech Intake Valves</div>
+                                <div class="part-number">Part #INVST-5.2-R8-35MM</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Supertech Exhaust Valves</div>
+                                <div class="part-number">Part #EXVST-5.2-R8-30MM</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Schrick Turbo Camshafts</div>
+                                <div class="part-number">Part #SCH-288/280-R8V10</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">FUEL SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">IE R8 V10 Fuel Rail Kit</div>
+                                <div class="part-number">Part #IE.AUD.R8V10.FUEL.RAIL</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">ID2600-XDS Injectors (10x)</div>
+                                <div class="part-number">Part #2600.48.14.14.R8V10</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Aeromotive A3000 Pumps (Dual)</div>
+                                <div class="part-number">Part #11542</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">COOLING SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">CSF R8 V10 High-Performance Radiator</div>
+                                <div class="part-number">Part #CSF-8066</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Dry Sump System R8</div>
+                                <div class="part-number">Part #034-103-2010</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Snow Performance Stage 3 Meth Injection</div>
+                                <div class="part-number">Part #SNO-210</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="transmission" class="vehicle-subcontent">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">TRANSMISSION & DRIVETRAIN</div>
+                            <div class="part-item">
+                                <div class="part-name">AMS DL800 Stage 5</div>
+                                <div class="part-number">Part #AMS-DL800-STG5-R8</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Dodson ProMax Clutch</div>
+                                <div class="part-number">Part #DMS-2297 (R8 V10 specific)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Motorsport Flywheel</div>
+                                <div class="part-number">Part #034-105-1010</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">ENGINE MANAGEMENT</div>
+                            <div class="part-item">
+                                <div class="part-name">MoTeC M150 R8 Package</div>
+                                <div class="part-number">Part #M150-AUDI-R8-324</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">IE R8 V10 Engine Harness</div>
+                                <div class="part-number">Part #IE.AUD.R8V10.HARNESS.TURBO</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Motorsport Sensor Package</div>
+                                <div class="part-number">Part #034-906-1010</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="suspension" class="vehicle-subcontent">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">SUSPENSION SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">KW Competition Coilovers</div>
+                                <div class="part-number">Handle extreme power delivery</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Hotchkis Sway Bars</div>
+                                <div class="part-number">Stability enhancement</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Wavetrac Limited Slip Diff</div>
+                                <div class="part-number">Power distribution optimization</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Strut Tower Braces</div>
+                                <div class="part-number">Connect suspension mounting points</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">CHASSIS REINFORCEMENT</div>
+                            <div class="part-item">
+                                <div class="part-name">Full Roll Cage Integration</div>
+                                <div class="part-number">Chassis reinforcement</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Subframe Connectors</div>
+                                <div class="part-number">Distribute power loads</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Cage Integration</div>
+                                <div class="part-number">Tie into chassis for strength</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="brakes" class="vehicle-subcontent">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">BRAKING SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">High-Performance Brake Package</div>
+                                <div class="part-number">Custom specification for 2800HP</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Carbon-Ceramic Rotors</div>
+                                <div class="part-number">Heat resistant for extreme performance</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Racing Brake Pads</div>
+                                <div class="part-number">Track-spec compound</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Upgraded Brake Lines</div>
+                                <div class="part-number">Braided steel construction</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">BRAKE COOLING</div>
+                            <div class="part-item">
+                                <div class="part-name">Brake Ducts</div>
+                                <div class="part-number">Enhanced airflow to rotors</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Cooling Vanes</div>
+                                <div class="part-number">Optimized heat dissipation</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tires" class="vehicle-subcontent">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">DRAG RACING TIRES</div>
+                            <div class="part-item">
+                                <div class="part-name">Mickey Thompson ET Street R</div>
+                                <div class="part-number">Part #90000024278 (315/35R17 rear)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Hoosier DOT Drag Radial</div>
+                                <div class="part-number">Part #18220DR (335/30R18)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Nitto NT05R</div>
+                                <div class="part-number">Part #207-560 (325/30R19)</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">ROAD COURSE/TRACK TIRES</div>
+                            <div class="part-item">
+                                <div class="part-name">Hoosier A7</div>
+                                <div class="part-number">Part #46576A7 (slick, maximum grip)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Toyo Proxes RR</div>
+                                <div class="part-number">Part #15360 (DOT legal track tire)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Michelin Pilot Sport Cup 2 R</div>
+                                <div class="part-number">Part #19837 (street-legal track)</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">ULTRA-HIGH PERFORMANCE STREET</div>
+                            <div class="part-item">
+                                <div class="part-name">Michelin Pilot Super Sport</div>
+                                <div class="part-number">Part #19837 (best for 1000+ HP street)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Continental ExtremeContact Sport</div>
+                                <div class="part-number">Part #15507220000</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Toyo Proxes R888R</div>
+                                <div class="part-number">Part #128090 (315/25R19 rear)</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">WHEEL UPGRADES</div>
+                            <div class="part-item">
+                                <div class="part-name">HRE P44SC</div>
+                                <div class="part-number">Forged, rated for extreme power</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Forgeline GA1R</div>
+                                <div class="part-number">Drag racing specific</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">BBS FI-R</div>
+                                <div class="part-number">Track focused, lightweight</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="turbo" class="vehicle-subcontent">
+                    <div class="parts-grid">
+                        <div class="part-category">
+                            <div class="part-category-title">FORCED INDUCTION SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">2x Garrett GT4718 (8685 equivalent)</div>
+                                <div class="part-number">Part #856801-5040S</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Custom R8 V10 Turbo Manifolds</div>
+                                <div class="part-number">Part #CUSTOM-R8-8685-MANI</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Turbosmart Gen-V WG60 Wastegates</div>
+                                <div class="part-number">Part #TS-0555-1140</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Motorsport Billet Intake</div>
+                                <div class="part-number">Part #034-145-1010</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">TURBO HEAT MANAGEMENT</div>
+                            <div class="part-item">
+                                <div class="part-name">Titanium Turbo Blankets</div>
+                                <div class="part-number">Part #DEI-010468 (both turbos)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Ceramic Coating</div>
+                                <div class="part-number">Apply to turbo housings, manifolds, downpipes</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Heat Barrier Gold Foil</div>
+                                <div class="part-number">Part #DEI-050120 (line engine bay)</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Custom Turbo Heat Shields</div>
+                                <div class="part-number">Titanium or Inconel fabrication</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">INTERCOOLING SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">2x Garrett Air-to-Air Intercoolers</div>
+                                <div class="part-number">Part #100-970-A</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Intercooler Piping Kit</div>
+                                <div class="part-number">Part #034-145-2010</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Aquamist HFS-4 Intercooler Sprayers</div>
+                                <div class="part-number">Part #AQU-HFS4-KIT</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">ENGINE BAY VENTILATION</div>
+                            <div class="part-item">
+                                <div class="part-name">Custom Hood Vents</div>
+                                <div class="part-number">6-8 strategically placed functional vents</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Side Vent Enlargement</div>
+                                <div class="part-number">Increase CGT's existing side intakes by 40-50%</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Electric Extraction Fans</div>
+                                <div class="part-number">Multiple 12" Spal fans in engine bay</div>
+                            </div>
+                        </div>
+
+                        <div class="part-category">
+                            <div class="part-category-title">EXHAUST SYSTEM</div>
+                            <div class="part-item">
+                                <div class="part-name">IE R8 V10 Turbo Headers</div>
+                                <div class="part-number">Part #IE.AUD.R8V10.TURBO.HEADER</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">034 Downpipe Kit</div>
+                                <div class="part-number">Part #034-145-3010</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Burns Stainless 4" Piping</div>
+                                <div class="part-number">Part #BUR-400-016-18</div>
+                            </div>
+                            <div class="part-item">
+                                <div class="part-name">Inconel Exhaust Piping</div>
+                                <div class="part-number">Replace steel with Inconel 625</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="special" class="content">
+            <div class="special-abilities">
+                <div class="special-title">TIMELINE ALTERATION FUNCTIONS</div>
+                <div class="ability-item">
+                    <strong>TIME STOP ACTIVATION:</strong> Available - Can freeze time in Grand Court (3 uses remaining today)
+                </div>
+                <div class="ability-item">
+                    <strong>HUMAN AGENT SUMMONING:</strong> Active - Can retrieve agents from Earth timeline for evidence
+                </div>
+                <div class="ability-item">
+                    <strong>PREVENT ANDREALPHUS MANIPULATION:</strong> Active - Currently influencing Vassago's awareness
+                </div>
+                <div class="ability-item">
+                    <strong>STOLAS TRIAL INTERVENTION:</strong> Available - Can suggest evidence procurement strategy
+                </div>
+                <div class="ability-item">
+                    <strong>ECONOMIC LEVERAGE:</strong> Active - Hell's financial stability tied to your presence
+                </div>
+                <div class="ability-item">
+                    <strong>RELATIONSHIP OPTIMIZATION:</strong> In Progress - Building genuine connection with Vassago
+                </div>
+            </div>
+            
+            <div class="special-abilities" style="border-color: #00aaff;">
+                <div class="special-title" style="color: #00aaff;">SYSTEM FUNCTIONS</div>
+                <div class="ability-item">
+                    <strong>CURRENCY TRANSFER:</strong> Can move funds between Earth and Hell economies
+                </div>
+                <div class="ability-item">
+                    <strong>VEHICLE SUMMONING:</strong> Can materialize CGT at any location in Hell
+                </div>
+                <div class="ability-item">
+                    <strong>INFORMATION QUERY:</strong> Access future knowledge database (limited by timeline changes)
+                </div>
+                <div class="ability-item">
+                    <strong>STEALTH MODE:</strong> Interface invisible to other demons unless specifically revealed
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
